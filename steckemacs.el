@@ -211,6 +211,7 @@
 (global-set-key (kbd "C-c m") 'menu-bar-mode)
 (global-set-key (kbd "C-c b") 'my-browse-url-dwim)
 (global-set-key (kbd "C-h C-m") 'discover-my-major)
+(global-set-key (kbd "C-c d") 'dsh-emacs)
 
 ;;; functions
 (defun export-song ()
@@ -415,7 +416,7 @@
 (global-aggressive-indent-mode 1)
 
 ;;;; apache-mode
-(quelpa2 '(apache-mode :url "https://github.com/emacs-php/apache-mode"))
+(quelpa2 "https://github.com/emacs-php/apache-mode")
 (require 'apache-mode)
 
 ;;;; appt
@@ -446,7 +447,7 @@
 (global-auto-revert-mode 1)
 
 ;;;; back-button
-(quelpa2 '(back-button :url "https://github.com/rolandwalker/back-button"))
+(quelpa2 "https://github.com/rolandwalker/back-button")
 (require 'back-button)
 (setq back-button-local-keystrokes nil)
 (back-button-mode 1)
@@ -487,14 +488,14 @@
   (setq-local company-backends
               '((company-capf :with company-dabbrev-code))))
 
-(quelpa2 '(company-statistics :url "https://github.com/company-mode/company-statistics"))
+(quelpa2 "https://github.com/company-mode/company-statistics")
 (require 'company-statistics)
 (add-hook 'emacs-lisp-mode-hook 'my-company-elisp-setup)
 (add-hook 'lisp-interaction-mode-hook 'my-company-elisp-setup)
 (company-statistics-mode 1)
 
 ;;;; company backends & quickhelp
-(quelpa2 '(company-quickhelp :url "https://github.com/company-mode/company-quickhelp"))
+(quelpa2 "https://github.com/company-mode/company-quickhelp")
 (require 'company-quickhelp)
 (setq company-quickhelp-use-propertized-text t
       company-quickhelp-color-background "#331133"
@@ -505,7 +506,7 @@
 (setq custom-unlispify-menu-entries nil
       custom-unlispify-tag-names nil)
 ;;;; diff-hl
-(quelpa2 '(diff-hl :url "https://github.com/dgutov/diff-hl"))
+(quelpa2 "https://github.com/dgutov/diff-hl")
 (require 'diff-hl)
 (global-diff-hl-mode 1)
 (with-eval-after-load 'magit
@@ -540,15 +541,19 @@
 (setq wdired-allow-to-change-permissions t)
 
 ;;;; discover-my-major
-(quelpa2 '(discover-my-major :url "https://github.com/steckerhalter/discover-my-major"))
+(quelpa2 "https://github.com/steckerhalter/discover-my-major")
 (require 'discover-my-major)
 
+;;;; dsh-emacs
+(quelpa2 "https://github.com/vritser/dsh-emacs")
+(setq dsh-emacs-base-url "http://127.0.0.1:3080"
+      dsh-emacs-server-auto-start nil)
 ;;;; easylist-mode
-(quelpa2 '(easylist-mode :url "https://github.com/steckerhalter/easylist-mode"))
+(quelpa2 "https://github.com/steckerhalter/easylist-mode")
 (require 'easylist-mode)
 
 ;;;; easy-kill
-(quelpa2 '(easy-kill :url "https://github.com/leoliu/easy-kill"))
+(quelpa2 "https://github.com/leoliu/easy-kill")
 (require 'easy-kill)
 (global-set-key [remap kill-ring-save] 'easy-kill)
 (global-set-key [remap mark-sexp] 'easy-mark)
@@ -562,7 +567,7 @@
 (electric-pair-mode 1)
 
 ;;;; elisp-slime-nav
-(quelpa2 '(elisp-slime-nav :url "https://github.com/purcell/elisp-slime-nav"))
+(quelpa2 "https://github.com/purcell/elisp-slime-nav")
 (require 'elisp-slime-nav)
 (add-hook 'emacs-lisp-mode-hook 'elisp-slime-nav-mode)
 (add-hook 'ielm-mode-hook 'elisp-slime-nav-mode)
@@ -662,13 +667,13 @@
                  "%b"))))
 
 ;;;; git-modes
-(quelpa2 '(git-modes :url "https://github.com/magit/git-modes"))
+(quelpa2 "https://github.com/magit/git-modes")
 (with-eval-after-load 'magit
   (require 'git-modes))
 
 ;;;; grandshell-theme
 ;; TODO: update canonical in repos
-(quelpa2 '(grandshell-theme :url "https://github.com/steckerhalter/grandshell-theme"))
+(quelpa2 "https://github.com/steckerhalter/grandshell-theme")
 (load-theme 'grandshell t)
 
 ;;;; helm
@@ -683,17 +688,17 @@
       helm-mode-handle-completion-in-region nil
       helm-grep-ag-command "rg --color=always --smart-case --no-heading --line-number %s %s %s")
 
-(quelpa2 '(helm-system-packages :url "https://github.com/emacsmirror/helm-system-packages"))
+(quelpa2 "https://github.com/emacsmirror/helm-system-packages")
 (require 'helm-system-packages)
 
 ;;;; highlight-symbol
-(quelpa2 '(highlight-symbol :url "https://github.com/nschum/highlight-symbol.el"))
+(quelpa2 "https://github.com/nschum/highlight-symbol.el")
 (require 'highlight-symbol)
 (add-hook 'prog-mode-hook 'highlight-symbol-mode)
 (setq highlight-symbol-on-navigation-p t)
 
 ;;;; hl-todo
-(quelpa2 '(hl-todo :url "https://github.com/tarsius/hl-todo"))
+(quelpa2 "https://github.com/tarsius/hl-todo")
 (global-hl-todo-mode 1)
 (with-eval-after-load 'magit
   (add-hook 'magit-log-wash-summary-hook
@@ -720,12 +725,12 @@
 (quelpa2 '(ido-completing-read+ :url "https://github.com/DarwinAwardWinner/ido-completing-read-plus" :ignored-files ("tests*")))
 (require 'ido-completing-read+)
 (ido-ubiquitous-mode 1)
-(quelpa2 '(amx :url "https://github.com/DarwinAwardWinner/amx"))
+(quelpa2 "https://github.com/DarwinAwardWinner/amx")
 (require 'amx)
 (amx-mode 1)
 
 ;;;; iedit
-(quelpa2 '(iedit :url "https://github.com/victorhge/iedit"))
+(quelpa2 "https://github.com/victorhge/iedit")
 (require 'iedit)
 (setq iedit-unmatched-lines-invisible t
       iedit-toggle-key-default nil)
@@ -734,7 +739,7 @@
 (add-hook 'inferior-emacs-lisp-mode-hook #'eldoc-mode)
 
 ;;;; iflipb
-(quelpa2 '(iflipb :url "https://github.com/jrosdahl/iflipb"))
+(quelpa2 "https://github.com/jrosdahl/iflipb")
 (require 'iflipb)
 (setq iflipb-wrap-around t
       iflipb-ignore-buffers '("*helm.**"
@@ -746,7 +751,7 @@
                               ":.*"))
 
 ;;;; ipretty
-(quelpa2 '(ipretty :url "https://github.com/steckerhalter/ipretty"))
+(quelpa2 "https://github.com/steckerhalter/ipretty")
 (require 'ipretty)
 ;; `ipretty-mode' toggles the old advice API (`ad-activate-regexp'), which is
 ;; not defined in Emacs 30 until `advice' is loaded: load it first.
@@ -754,7 +759,7 @@
 (ipretty-mode t)
 
 ;;;; kde-connect-mode
-(quelpa2 '(kde-connect-mode :url "https://github.com/steckerhalter/kde-connect-mode"))
+(quelpa2 "https://github.com/steckerhalter/kde-connect-mode")
 (require 'kde-connect-mode)
 
 ;;;; magit
@@ -788,7 +793,7 @@
 (setq Man-notify-method 'aggressive)
 
 ;;;; markdown-mode
-(quelpa2 '(markdown-mode :url "https://github.com/jrblevin/markdown-mode"))
+(quelpa2 "https://github.com/jrblevin/markdown-mode")
 (require 'markdown-mode)
 (define-key markdown-mode-map (kbd "C-M-i") 'markdown-shifttab)
 (define-key markdown-mode-map (kbd "<backtab>") 'markdown-promote)
@@ -825,7 +830,7 @@
 (advice-add 'markdown-convert-wiki-link-to-filename :around 'my-markdown-convert-wiki-link)
 
 ;;;; multiple-cursors
-(quelpa2 '(multiple-cursors :url "https://github.com/magnars/multiple-cursors.el"))
+(quelpa2 "https://github.com/magnars/multiple-cursors.el")
 (require 'multiple-cursors)
 (setq mc/always-repeat-command t
       mc/always-run-for-all t)
@@ -834,7 +839,7 @@
 (global-set-key (kbd "C-?") 'mc/mark-all-like-this)
 
 ;;;; open-junk-file
-(quelpa2 '(open-junk-file :url "https://github.com/rubikitch/open-junk-file"))
+(quelpa2 "https://github.com/rubikitch/open-junk-file")
 (require 'open-junk-file)
 (setq open-junk-file-format "~/junk/%Y/%m/%d-%H%M%S.")
 
@@ -1081,12 +1086,12 @@
 (setq appt-delete-window-function (lambda (&rest args)))
 
 ;;;; org-bullets
-(quelpa2 '(org-bullets :url "https://github.com/sabof/org-bullets"))
+(quelpa2 "https://github.com/sabof/org-bullets")
 (require 'org-bullets)
 (add-hook 'org-mode-hook 'org-bullets-mode)
 
 ;;;; ox-epub
-(quelpa2 '(ox-epub :url "https://github.com/ofosos/ox-epub"))
+(quelpa2 "https://github.com/ofosos/ox-epub")
 (require 'ox-epub)
 (defun org-epub-to-azw3-export-to-file (&optional async scope command void)
   (interactive)
@@ -1117,15 +1122,15 @@
  '((shell . t)))
 
 ;;;; outshine
-(quelpa2 '(outorg :url "https://github.com/alphapapa/outorg"))
-(quelpa2 '(outshine :url "https://github.com/alphapapa/outshine"))
+(quelpa2 "https://github.com/alphapapa/outorg")
+(quelpa2 "https://github.com/alphapapa/outshine")
 (require 'outshine)
 (add-hook 'outline-minor-mode-hook #'outshine-mode)
 (add-hook 'emacs-lisp-mode-hook #'outline-minor-mode)
 (setq outshine-imenu-show-headlines-p nil)
 
 ;;;; page-break-lines
-(quelpa2 '(page-break-lines :url "https://github.com/purcell/page-break-lines"))
+(quelpa2 "https://github.com/purcell/page-break-lines")
 (require 'page-break-lines)
 (global-page-break-lines-mode)
 
@@ -1146,7 +1151,7 @@
 (add-hook 'prog-mode-hook 'my-prog-mode-hook)
 
 ;;;; projectile
-(quelpa2 '(projectile :url "https://github.com/bbatsov/projectile"))
+(quelpa2 "https://github.com/bbatsov/projectile")
 (require 'projectile)
 (setq projectile-switch-project-action 'projectile-dired
       ;; `ido' as a dedicated completion system was removed in projectile 3:
@@ -1154,13 +1159,12 @@
       projectile-completion-system 'default
       projectile-enable-caching t
       projectile-mode-line '(:eval (format " <%s>" (projectile-project-name))))
-(quelpa2 '(helm-projectile :url "https://github.com/bbatsov/helm-projectile"))
+(quelpa2 "https://github.com/bbatsov/helm-projectile")
 (require 'helm-projectile)
 
 ;;;; python
-(quelpa2 '(pip-requirements :url "https://github.com/Wilfred/pip-requirements.el"))
-(quelpa2 '(pythonic :url "https://github.com/pythonic-emacs/pythonic"))
-(quelpa2 '(pyenv-mode :url "https://github.com/pythonic-emacs/pyenv-mode"))
+(quelpa2 "https://github.com/Wilfred/pip-requirements.el")
+(quelpa2 "https://github.com/pythonic-emacs/pyenv-mode")
 
 (add-hook 'python-mode-hook 'eldoc-mode)
 
@@ -1174,7 +1178,7 @@
 (add-hook 'projectile-switch-project-hook 'projectile-pyenv-mode-set)
 
 ;;;; rainbow-mode
-(quelpa2 '(rainbow-mode :url "https://github.com/emacsmirror/rainbow-mode"))
+(quelpa2 "https://github.com/emacsmirror/rainbow-mode")
 (require 'rainbow-mode)
 (add-hook 'css-mode-hook 'rainbow-mode)
 (add-hook 'html-mode-hook 'rainbow-mode)
@@ -1239,7 +1243,7 @@
       shr-color-visible-luminance-min 60)
 
 ;;;; slick-cut-mode
-(quelpa2 '(slick-cut-mode :url "https://github.com/steckerhalter/slick-cut-mode"))
+(quelpa2 "https://github.com/steckerhalter/slick-cut-mode")
 (slick-cut-mode 1)
 
 ;;;; smart-mode-line
@@ -1277,11 +1281,11 @@
 (require 'yaml-mode)
 
 ;;;; visual-regexp
-(quelpa2 '(visual-regexp :url "https://github.com/benma/visual-regexp.el"))
+(quelpa2 "https://github.com/benma/visual-regexp.el")
 (require 'visual-regexp)
 
 ;;;; web-mode
-(quelpa2 '(web-mode :url "https://github.com/fxbois/web-mode"))
+(quelpa2 "https://github.com/fxbois/web-mode")
 (require 'web-mode)
 (add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.ejs?\\'" . web-mode))
