@@ -548,6 +548,54 @@
 (quelpa2 "https://github.com/vritser/dsh-emacs")
 (setq dsh-emacs-base-url "http://127.0.0.1:3080"
       dsh-emacs-server-auto-start nil)
+
+;; dsh-emacs prompts for the launch token of an externally started server.
+;; dsh-web.service prints it at startup, so read the current value from the
+;; user journal instead of asking (or trusting a stale saved token).
+(defun my-dsh-web-token ()
+  "Return the launch token of the local dsh web service, or nil."
+  (let ((lines (ignore-errors
+                 (process-lines "journalctl" "--user" "-u" "dsh-web.service"
+                                "-o" "cat" "--no-pager" "--grep=token=")))
+        token)
+    (dolist (line lines token)
+      (when (string-match "\\(?:\\?\\|&\\)token=\\([[:alnum:]_-]+\\)" line)
+        (setq token (match-string 1 line))))))
+
+(defun my-dsh-emacs-local-url-p (url)
+  "Return non-nil when URL points at this machine."
+  (ignore-errors
+    (member (url-host (url-generic-parse-url url))
+            '("127.0.0.1" "localhost" "::1" "0.0.0.0"))))
+
+(defun my-dsh-emacs-auth-token (orig)
+  "Prefer the local dsh web journal token over saved credentials."
+  (or (and (my-dsh-emacs-local-url-p dsh-emacs-base-url)
+           (my-dsh-web-token))
+      (funcall orig)))
+
+(defun my-dsh-emacs-connect-with-token (orig url &rest args)
+  "Supply the local dsh web journal token to `dsh-emacs-connect'."
+  (let ((token (and (not (plist-member args :token))
+                    (not (string-match-p "[?&]token=" url))
+                    (my-dsh-emacs-local-url-p url)
+                    (my-dsh-web-token))))
+    (if token
+        (apply orig url :token token args)
+      (apply orig url args))))
+
+(with-eval-after-load 'dsh-emacs
+  ;; RET sends; Shift-RET inserts a newline.  C-c C-c stays as an alternative.
+  (define-key dsh-emacs-mode-map (kbd "RET") #'dsh-emacs-send-or-stop)
+  (define-key dsh-emacs-mode-map [return] #'dsh-emacs-send-or-stop)
+  (define-key dsh-emacs-mode-map [S-return] #'newline)
+  (define-key dsh-emacs-mode-map [S-kp-enter] #'newline)
+  (advice-add 'dsh-emacs--server-auth-token :around #'my-dsh-emacs-auth-token)
+  (advice-add 'dsh-emacs-connect :around #'my-dsh-emacs-connect-with-token))
+
+;; Keep the saved option current too, for commands that read it directly.
+(when-let* ((token (my-dsh-web-token)))
+  (setq dsh-emacs-server-auth-token token))
 ;;;; easylist-mode
 (quelpa2 "https://github.com/steckerhalter/easylist-mode")
 (require 'easylist-mode)
