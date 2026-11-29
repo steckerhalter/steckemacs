@@ -596,6 +596,7 @@
 ;; Keep the saved option current too, for commands that read it directly.
 (when-let* ((token (my-dsh-web-token)))
   (setq dsh-emacs-server-auth-token token))
+
 ;;;; easylist-mode
 (quelpa2 "https://github.com/steckerhalter/easylist-mode")
 (require 'easylist-mode)
