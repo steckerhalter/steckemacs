@@ -725,6 +725,14 @@
 (quelpa2 "https://github.com/steckerhalter/grandshell-theme")
 (load-theme 'grandshell t)
 
+;;;; grip-mode
+;; needs go-grip: go install github.com/chrishrb/go-grip@latest
+(quelpa2 "https://github.com/seagle0128/grip-mode")
+(require 'grip-mode)
+(setq grip-command 'go-grip)
+(with-eval-after-load 'markdown-mode
+  (define-key markdown-mode-command-map (kbd "g") #'grip-mode))
+
 ;;;; helm
 (quelpa2 '(helm :url "https://github.com/emacs-helm/helm" :ignored-files ("test*")))
 (require 'helm)
