@@ -832,7 +832,8 @@
       magit-save-some-buffers nil
       magit-set-upstream-on-push t
       magit-diff-refine-hunk 'all
-      magit-default-tracking-name-function 'magit-default-tracking-name-branch-only)
+      magit-default-tracking-name-function 'magit-default-tracking-name-branch-only
+      magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
 (when (fboundp 'magit-wip-mode)
   (magit-wip-mode 1))
 
