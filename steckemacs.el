@@ -4,6 +4,7 @@
 
 ;; Author: Reto Hubmann (@steckerhalter)
 ;; Keywords: emacs configuration init
+;; Package-Origin: (quelpa2 "https://github.com/steckerhalter/steckemacs.el")
 ;; URL: https://github.com/steckerhalter/steckemacs.el
 
 ;; This file is free software: you can redistribute it and/or modify
