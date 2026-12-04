@@ -130,9 +130,6 @@
 (setq load-prefer-newer t)
 (setq gc-cons-percentage 0.3)
 (setq long-line-threshold nil)
-(setq treesit-language-source-alist
-      '((typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "typescript/src")
-        (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "tsx/src")))
 
 ;;;; package system
 (setq package-install-upgrade-built-in t)
@@ -1318,6 +1315,17 @@ Lets `M-RET' go straight to the commit message, like `c c' does."
       sml/no-confirm-load-theme t)
 (sml/setup)
 (sml/apply-theme 'automatic)
+
+;;;; treesit
+(setq treesit-language-source-alist
+      '((typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "typescript/src")
+        (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.3" "tsx/src")))
+(dolist (lang '(typescript tsx))
+  (unless (treesit-language-available-p lang)
+    (treesit-install-language-grammar lang)))
+(add-to-list 'auto-mode-alist '("\\.ts\\'" . typescript-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.tsx\\'" . tsx-ts-mode))
+(setq treesit-font-lock-level 4)
 
 ;;;; systemd
 (quelpa2 '(systemd :url "https://github.com/holomorph/systemd-mode"))
