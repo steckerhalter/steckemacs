@@ -837,6 +837,12 @@
 (when (fboundp 'magit-wip-mode)
   (magit-wip-mode 1))
 
+(defun my-magit-commit-create ()
+  "Like `magit-commit-create', but with the transient's default arguments.
+Lets `M-RET' go straight to the commit message, like `c c' does."
+  (interactive)
+  (magit-commit-create (magit-commit-arguments)))
+(define-key magit-mode-map (kbd "M-RET") #'my-magit-commit-create)
 (define-key magit-mode-map (kbd "M-1") nil)
 (define-key magit-mode-map (kbd "M-2") nil)
 (define-key magit-mode-map (kbd "M-3") nil)
