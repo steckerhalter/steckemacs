@@ -445,7 +445,7 @@
 (global-auto-revert-mode 1)
 
 ;;;; back-button
-(quelpa2 '(back-button :url "https://github.com/steckerhalter/back-button" :branch "add-quelpa2-headers" :vcrecipe off))
+(quelpa2 '(back-button :url "https://github.com/rolandwalker/back-button" :vcrecipe off))
 (require 'back-button)
 (setq back-button-local-keystrokes nil)
 (back-button-mode 1)
