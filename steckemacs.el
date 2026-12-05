@@ -823,7 +823,8 @@
 ;; TODO: switch to `quelpa2' when that problem is fixed.
 (unless (package-installed-p 'magit)
   (package-install 'transient)
-  (progn (unload-feature 'transient t) (require 'transient))
+  (when (featurep 'transient)
+    (unload-feature 'transient t) (require 'transient))
   (package-install 'magit))
 (require 'magit)
 (setq magit-no-confirm '(stage-all-changes)
