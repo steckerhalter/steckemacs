@@ -445,8 +445,7 @@
 (global-auto-revert-mode 1)
 
 ;;;; back-button
-(quelpa2 '(back-button :url "https://github.com/steckerhalter/back-button"
-                       :vcrecipe off))
+(quelpa2 '(back-button :url "https://github.com/steckerhalter/back-button" :branch "add-quelpa2-headers" :vcrecipe off))
 (require 'back-button)
 (setq back-button-local-keystrokes nil)
 (back-button-mode 1)
@@ -823,6 +822,8 @@
 ;; version 0, so the old built-in magit is used instead (transient problem).
 ;; TODO: switch to `quelpa2' when that problem is fixed.
 (unless (package-installed-p 'magit)
+  (package-install 'transient)
+  (progn (unload-feature 'transient t) (require 'transient))
   (package-install 'magit))
 (require 'magit)
 (setq magit-no-confirm '(stage-all-changes)

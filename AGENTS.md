@@ -120,6 +120,8 @@ emacs -Q --batch -L ~/code/quelpa2 -l quelpa2 \
 
 ## Style
 
+- **No commits without explicit instruction.** AI is prohibited from committing
+  unless explicitly instructed by the user.
 - Elisp with `lexical-binding: t`; standard 2-space body indent; file ends with
   `;;; steckemacs.el ends here`.
 - Keep package blocks alphabetical, lowercase, and minimal — spec, `require`,
