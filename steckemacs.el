@@ -538,6 +538,10 @@
 (require 'wdired)
 (setq wdired-allow-to-change-permissions t)
 
+;;;; dired-copy-paste
+(quelpa2 "https://github.com/jsilve24/dired-copy-paste")
+(setq dired-copy-paste-rsync-threshold nil)
+
 ;;;; discover-my-major
 (quelpa2 "https://github.com/steckerhalter/discover-my-major")
 (require 'discover-my-major)
