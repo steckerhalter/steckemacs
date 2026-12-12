@@ -2,7 +2,7 @@
 
 [![Build Status](https://github.com/steckerhalter/steckemacs/actions/workflows/ci.yml/badge.svg)](https://github.com/steckerhalter/steckemacs/actions/workflows/ci.yml)
 
-Emacs configuration that fetches and compiles packages directly from source repos via `quelpa2`.
+Emacs configuration that fetches and compiles packages directly from source repos via [quelpa2](https://github.com/quelpa/quelpa2).
 
 ![screenshot](https://raw.github.com/steckerhalter/steckemacs/master/screenshot.png "screen shot")
 
