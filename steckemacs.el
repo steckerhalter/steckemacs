@@ -194,24 +194,37 @@
 (global-set-key (kbd "C-c H") 'diff-hl-revert-hunk)
 
 ;;;; custom shortcuts, utilities & modes (`C-c` Prefixes)
-(global-set-key (kbd "C-c s") 'my-switch-to-scratch)
-(global-set-key (kbd "C-c t") 'my-todo-buffer)
-(global-set-key (kbd "C-c j") (lambda () (interactive) (find-file "~/Sync/notes/journal.org")))
-(global-set-key (kbd "C-c e") (lambda () (interactive)
-                                (find-file (or (and user-init-file (file-truename user-init-file))
-                                               (locate-user-emacs-file "steckemacs.el")
-                                               "~/code/steckemacs.el/steckemacs.el"))))
-(global-set-key (kbd "C-c f") 'flyspell-mode)
-(global-set-key (kbd "C-c c") 'kde-connect-scratchpad)
-(global-set-key (kbd "C-c S") 'shell-switcher-switch-buffer)
-(global-set-key (kbd "C-c v") 'visual-line-mode)
-(global-set-key (kbd "C-c D") 'ispell-change-dictionary)
-(global-set-key (kbd "C-c m") 'menu-bar-mode)
 (global-set-key (kbd "C-c b") 'my-browse-url-dwim)
+(global-set-key (kbd "C-c c") 'kde-connect-scratchpad)
+(global-set-key (kbd "C-c D") 'ispell-change-dictionary)
+(global-set-key (kbd "C-c e") 'find-my-init)
+(global-set-key (kbd "C-c f") 'flyspell-mode)
+(global-set-key (kbd "C-c j") 'my-org-journal)
+(global-set-key (kbd "C-c m") 'menu-bar-mode)
+(global-set-key (kbd "C-c s") 'my-switch-to-scratch)
+(global-set-key (kbd "C-c S") 'shell-switcher-switch-buffer)
+(global-set-key (kbd "C-c t") 'my-org-todo)
+(global-set-key (kbd "C-c v") 'visual-line-mode)
+(global-set-key (kbd "C-c w") 'my-org-watches)
 (global-set-key (kbd "C-h C-m") 'discover-my-major)
 (global-set-key (kbd "M-3") 'dsh-emacs)
 
 ;;; functions
+(defmacro def-org-opener (name)
+  "Define `my-org-NAME' as a command that opens NAME.org in ~/Sync/notes."
+  `(defun ,(intern (format "my-org-%s" name)) ()
+     ,(format "Open %s.org in ~/Sync/notes." name)
+     (interactive)
+     (find-file (expand-file-name ,(concat name ".org") "~/Sync/notes/"))))
+
+(def-org-opener "journal")
+(def-org-opener "watches")
+(def-org-opener "todo")
+(defun find-my-init ()
+  (interactive)
+  (find-file (or (and user-init-file (file-truename user-init-file))
+                 (locate-user-emacs-file "steckemacs.el")
+                 "~/code/steckemacs.el/steckemacs.el")))
 (defun export-song ()
   (interactive)
   (require 'ox-latex)
@@ -224,9 +237,6 @@
           (unless (file-directory-p dest-dir)
             (make-directory dest-dir t))
           (rename-file pdf (concat (file-name-as-directory dest-dir) (string-trim base) ".pdf") t))))))
-
-(defun my-todo-buffer () (interactive)
-       (find-file my-todo))
 (defun my-switch-to-scratch () (interactive)
        (switch-to-buffer "*scratch*"))
 (defun my-kill-buffer () (interactive)
@@ -1082,6 +1092,39 @@ Lets `M-RET' go straight to the commit message, like `c c' does."
   (if (boundp 'org-speed-commands)
       (setq org-speed-commands (append list org-speed-commands))
     (setq org-speed-commands-user list)))
+
+(defun my/watch-summary-table ()
+  "Return the watches overview table as an Org table string.
+Collect level-one entries tagged :pwN:, using the heading as a link,
+and the STATUS property as the status."
+  (let (rows)
+    (org-map-entries
+     (lambda ()
+       (let ((id nil))
+         (dolist (tag (org-get-tags nil t))
+           (when (and (not id)
+                      (string-match-p "\\`pw[0-9]+\\'" tag))
+             (setq id tag)))
+         (when id
+           (push (list id
+                       (format "[[%s]]" (org-get-heading t t))
+                       (string-trim
+                        (replace-regexp-in-string
+                         "[\r\n]+" " "
+                         (or (org-entry-get nil "STATUS") ""))))
+                 rows))))
+     nil 'file)
+    (with-temp-buffer
+      (org-mode)
+      (insert "| ID | Name | Status |\n|----+------+--------|\n")
+      (dolist (row (nreverse rows))
+        (insert (format "| %s | %s | %s |\n"
+                        (nth 0 row)
+                        (nth 1 row)
+                        (nth 2 row))))
+      (goto-char (point-min))
+      (org-table-align)
+      (buffer-substring-no-properties (point-min) (point-max)))))
 
 ;;;; org-tempo
 (require 'org-tempo)
