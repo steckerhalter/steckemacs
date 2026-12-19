@@ -195,19 +195,22 @@
 
 ;;;; custom shortcuts, utilities & modes (`C-c` Prefixes)
 (global-set-key (kbd "C-c b") 'my-browse-url-dwim)
-(global-set-key (kbd "C-c c") 'kde-connect-scratchpad)
+(global-set-key (kbd "C-c p") 'kde-connect-scratchpad)
 (global-set-key (kbd "C-c D") 'ispell-change-dictionary)
 (global-set-key (kbd "C-c e") 'find-my-init)
 (global-set-key (kbd "C-c f") 'flyspell-mode)
-(global-set-key (kbd "C-c j") 'my-org-journal)
 (global-set-key (kbd "C-c m") 'menu-bar-mode)
 (global-set-key (kbd "C-c s") 'my-switch-to-scratch)
 (global-set-key (kbd "C-c S") 'shell-switcher-switch-buffer)
-(global-set-key (kbd "C-c t") 'my-org-todo)
 (global-set-key (kbd "C-c v") 'visual-line-mode)
-(global-set-key (kbd "C-c w") 'my-org-watches)
+(global-set-key (kbd "C-c w") 'whispemacs-transcribe)
 (global-set-key (kbd "C-h C-m") 'discover-my-major)
-(global-set-key (kbd "M-3") 'dsh-emacs)
+
+;;;; org-mode files
+(global-set-key (kbd "C-c t t") 'my-org-todo)
+(global-set-key (kbd "C-c t w") 'my-org-watches)
+(global-set-key (kbd "C-c t j") 'my-org-journal)
+(global-set-key (kbd "C-c t s") 'my-org-social)
 
 ;;; functions
 (defmacro def-org-opener (name)
@@ -216,10 +219,11 @@
      ,(format "Open %s.org in ~/Sync/notes." name)
      (interactive)
      (find-file (expand-file-name ,(concat name ".org") "~/Sync/notes/"))))
-
 (def-org-opener "journal")
 (def-org-opener "watches")
 (def-org-opener "todo")
+(def-org-opener "social")
+
 (defun find-my-init ()
   (interactive)
   (find-file (or (and user-init-file (file-truename user-init-file))
@@ -935,6 +939,8 @@ Lets `M-RET' go straight to the commit message, like `c c' does."
 (define-key org-mode-map (kbd "C-c l") 'org-store-link)
 (define-key org-mode-map (kbd "C-c c") 'org-copy-subtree)
 (define-key org-mode-map (kbd "M-4") (lambda () (interactive) (org-todo 'done)))
+(define-key org-mode-map (kbd "C-c L") #'my/org-insert-dired-marked-links)
+
 
 (defvar org-capture-default '("s" "w"))
 (defvar my-work-folder "~/work")
@@ -1013,6 +1019,23 @@ Lets `M-RET' go straight to the commit message, like `c c' does."
       org-cycle-hide-drawers t
       org-reverse-note-order t
       org-refile-use-outline-path t)
+
+(defun my/org-insert-dired-marked-links ()
+  "Insert Org links for all marked files in the active Dired buffer."
+  (interactive)
+  (let* ((dired-buf (seq-find (lambda (buf)
+                                (with-current-buffer buf
+                                  (derived-mode-p 'dired-mode)))
+                              (buffer-list)))
+         (files (when dired-buf
+                  (with-current-buffer dired-buf
+                    (dired-get-marked-files)))))
+    (if (not files)
+        (user-error "No Dired buffer found or no files marked")
+      (dolist (file files)
+        (insert (format "- [[file:%s][%s]]\n"
+                        file
+                        (file-name-nondirectory file)))))))
 
 (defun my-org-insert-time-stamp (&optional heading)
   (interactive)
@@ -1424,6 +1447,8 @@ and the STATUS property as the status."
 (which-key-setup-minibuffer)
 (which-key-mode 1)
 
+;;;; whispemacs
+(quelpa2 "https://github.com/steckerhalter/whispemacs")
 ;;;; xwidget
 (when (fboundp 'xwidget-webkit-browse-url)
   (require 'xwidget)
