@@ -1018,7 +1018,7 @@ Lets `M-RET' go straight to the commit message, like `c c' does."
       org-plain-list-ordered-item-terminator ?\)
       org-cycle-hide-drawers t
       org-reverse-note-order t
-      org-refile-use-outline-path t)
+      org-refile-use-outline-path 'file)
 
 (defun my/org-insert-dired-marked-links ()
   "Insert Org links for all marked files in the active Dired buffer."
